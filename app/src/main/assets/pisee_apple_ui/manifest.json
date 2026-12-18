@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "Pisee Music Interface",
+  "version": "2.6.0",
+  "description": "Pisee music interface with Apple Music iOS 26 inspired interface with Indonesian charts, playback controls, lyrics and library tools.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pisee-ui@pisee.music",
+      "strict_min_version": "120.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "css": [
+        "apple_music.css"
+      ],
+      "js": [
+        "apple_music.js",
+        "pisee_features.js",
+        "pisee_advanced.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    "visibility.js"
+  ],
+  "permissions": [
+    "https://lrclib.net/*",
+    "https://open.spotify.com/*",
+    "https://music.apple.com/*",
+    "https://*.deezer.com/*",
+    "https://*.tidal.com/*",
+    "https://*.amazon.com/*",
+    "https://api.listenbrainz.org/*",
+    "nativeMessaging",
+    "geckoViewAddons",
+    "https://rss.applemarketingtools.com/*",
+    "https://itunes.apple.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  }
+}
