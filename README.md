@@ -12,7 +12,7 @@ Pisee adalah aplikasi Android Kotlin dengan GeckoView untuk menjalankan YouTube 
 
 - UI Pisee: Home, Baru, Radio, Perpustakaan, Cari, floating Liquid Glass navigation, mini-player, Now Playing, lirik, antrean, dan pengaturan. Tampilan v2.6 dirapikan mengikuti referensi Apple Music iOS 26. Seluruh elemen YouTube Music asli disembunyikan dari antarmuka; mesin pemutarnya tetap digunakan.
 - GeckoView MediaSession bridge untuk notifikasi pemutar, layar kunci, dan kontrol Play/Pause/Next/Previous.
-- uBlock Origin Firefox XPI resmi bertanda tangan diunduh oleh GitHub Actions dan SHA-256 diverifikasi sebelum build.
+- uBlock Origin Firefox XPI resmi bertanda tangan diunduh oleh GitHub Actions (GitHub Releases dengan token, lalu Mozilla Add-ons sebagai cadangan). Jika kedua sumber menolak unduhan, build tetap berjalan tanpa uBlock; pemutar musik tetap dapat dibuka.
 - Pemutar file audio lokal/offline melalui IndexedDB; pengguna memilih file sendiri.
 - DSP file lokal: equalizer 6-band, preset Flat/Bass/Vocal/Treble/Lo-fi/Nightcore/Slowed+Reverb/8D-like, reverb, stereo panning, playback rate, volume, kompresor dinamis, dan crossfade 2–8 detik.
 - **Trending Indonesia di posisi pertama Beranda:** feed chart Apple Music Indonesia Top 100 diambil otomatis tanpa API key, diperbarui saat aplikasi dibuka dan berkala; tersedia tombol muat ulang dan daftar hingga 100 lagu. Lagu dipilih akan dicari di YouTube Music untuk diputar. Rekomendasi katalog global diletakkan setelah chart Indonesia.
@@ -52,7 +52,7 @@ Pisee adalah aplikasi Android Kotlin dengan GeckoView untuk menjalankan YouTube 
 
 Build menggunakan ABI splits: setiap APK hanya membawa library GeckoView untuk satu arsitektur. Ini menghindari ukuran APK gabungan yang membawa semua arsitektur sekaligus. Untuk Android Oreo, pilih `armeabi-v7a` bila perangkat 32-bit atau `arm64-v8a` bila perangkat 64-bit. `minSdk = 26` berarti batas minimum Android 8.0 Oreo.
 
-Workflow memakai JDK 17, Gradle 9.3.1, Android SDK Platform 37.0 (API 37) / Build Tools 36.0.0, mengunduh Firefox XPI resmi uBlock Origin dan memverifikasi digest SHA-256, lalu menjalankan `assembleDebug`. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
+Workflow memakai JDK 17, Gradle 9.3.1, Android SDK Platform 37.0 (API 37) / Build Tools 36.0.0, lalu menjalankan `assembleDebug`. Workflow mencoba mengambil XPI resmi uBlock Origin memakai token GitHub dan fallback Mozilla Add-ons. Jika kedua endpoint mengembalikan error (misalnya HTTP 403), build tidak dihentikan; APK tetap dibuat tanpa uBlock. Jika tersedia digest SHA-256 GitHub, digest tersebut diverifikasi. XPI juga diperiksa integritas ZIP, metadata tanda tangan Mozilla, dan ID ekstensi resmi sebelum dibundel. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
 
 ## Perbaikan pemuatan layar dan native bridge
 
