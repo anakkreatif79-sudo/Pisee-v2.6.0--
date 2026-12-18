@@ -52,7 +52,7 @@ Pisee adalah aplikasi Android Kotlin dengan GeckoView untuk menjalankan YouTube 
 
 Build menggunakan ABI splits: setiap APK hanya membawa library GeckoView untuk satu arsitektur. Ini menghindari ukuran APK gabungan yang membawa semua arsitektur sekaligus. Untuk Android Oreo, pilih `armeabi-v7a` bila perangkat 32-bit atau `arm64-v8a` bila perangkat 64-bit. `minSdk = 26` berarti batas minimum Android 8.0 Oreo.
 
-Workflow memakai JDK 17, Gradle 9.3.1, Android SDK API 37 / Build Tools 36.0.0, mengunduh Firefox XPI resmi uBlock Origin dan memverifikasi digest SHA-256, lalu menjalankan `assembleDebug`. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
+Workflow memakai JDK 17, Gradle 9.3.1, Android SDK Platform 37.0 (API 37) / Build Tools 36.0.0, mengunduh Firefox XPI resmi uBlock Origin dan memverifikasi digest SHA-256, lalu menjalankan `assembleDebug`. Gradle Wrapper JAR dibuat otomatis oleh workflow sebelum build.
 
 ## Perbaikan pemuatan layar dan native bridge
 
